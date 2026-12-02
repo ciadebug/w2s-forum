@@ -4,6 +4,7 @@ export type NewsItem = {
   content: string;
   tag: string | null;
   sourceUrl: string | null;
+  source: string | null;
   createdAt: string;
   author: { id: string; username: string; avatarUrl: string | null } | null;
 };

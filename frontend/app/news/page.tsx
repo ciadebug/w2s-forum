@@ -85,7 +85,7 @@ export default async function NewsPage() {
                         <span className="text-border-strong">/</span>
                       </>
                     )}
-                    <span>{item.sourceUrl ? "external source" : "original research"}</span>
+                    <span>{item.source ? `via ${item.source}` : item.sourceUrl ? "external source" : "original research"}</span>
                   </div>
                 </div>
 

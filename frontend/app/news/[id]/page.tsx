@@ -91,7 +91,7 @@ export default async function NewsDetailPage({
               rel="noopener noreferrer"
               className="btn h-9"
             >
-              External source ↗
+              {item.source ? `Source: ${item.source}` : "External source"} ↗
             </a>
           </footer>
         )}
