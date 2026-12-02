@@ -1,5 +1,7 @@
 # W2S Forum
 
+[![CI/CD](https://github.com/ciadebug/w2s-forum/actions/workflows/docker-build.yml/badge.svg)](https://github.com/ciadebug/w2s-forum/actions/workflows/docker-build.yml)
+
 Форум о кибербезопасности: Next.js + Express + Prisma + Supabase PostgreSQL.
 Новости подтягиваются из RSS The Hacker News отдельным воркером.
 
