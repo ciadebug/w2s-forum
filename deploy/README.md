@@ -177,6 +177,18 @@ docker compose logs -f news-worker
 
 ## Проверка
 
+Быстрая проверка всего стека:
+
+```bash
+cd deploy
+./verify.sh
+```
+
+Скрипт печатает `docker compose ps`, редирект HTTP → HTTPS, статус HTTPS,
+`/api/health`, первую новость, отдачу `/uploads/` и последние логи воркера.
+
+Вручную:
+
 ```bash
 # HTTPS и редирект с HTTP
 curl -I http://w2s.localhost
