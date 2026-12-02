@@ -105,6 +105,10 @@ sudo trust anchor --store "$HOME/.local/share/mkcert/rootCA.pem"
 sudo update-ca-trust
 ```
 
+Firefox не всегда использует системное хранилище. Если он ругается на
+сертификат: Settings → Privacy & Security → Certificates → View Certificates →
+Authorities → Import → выбрать `$HOME/.local/share/mkcert/rootCA.pem`.
+
 ## Запуск
 
 ```bash

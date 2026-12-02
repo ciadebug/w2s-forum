@@ -209,6 +209,7 @@ export async function fetchNews(): Promise<FetchResult> {
       return { feedUrl, items, skipped };
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
+      console.warn(`[news] feed unavailable (${feedUrl}): ${message}`);
       errors.push(`${feedUrl}: ${message}`);
     }
   }
