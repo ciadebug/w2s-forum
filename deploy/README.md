@@ -248,6 +248,7 @@ FeedBurner из сети провайдера был недоступен (`fetc
 | Браузер показывает `NET::ERR_CERT_AUTHORITY_INVALID` | CA mkcert не установлен в доверенные | `mkcert -install` |
 | `502 Bad Gateway` на `/api/` | backend не поднялся или unhealthy | `docker compose logs backend` |
 | `502 Bad Gateway` на `/` | frontend не поднялся | `docker compose logs frontend` |
+| `502` после пересборки сервиса | nginx закешировал старый IP контейнера | `docker compose restart nginx` |
 | Картинки не открываются | не проксируется `/uploads/` | проверить `location /uploads/` |
 | `413 Request Entity Too Large` | лимит nginx меньше 5 МБ | `client_max_body_size 6m` |
 | Новости не появляются | FeedBurner недоступен | воркер автоматически берёт Blogger JSON fallback |
