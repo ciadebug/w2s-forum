@@ -1,0 +1,24 @@
+# dependencies
+node_modules/
+
+# builds
+.next/
+dist/
+out/
+build/
+*.tsbuildinfo
+
+# env
+.env
+.env.*
+!.env.example
+
+# local deploy artifacts
+deploy/certs/
+Backend/uploads/*
+!Backend/uploads/.gitkeep
+
+# misc
+.DS_Store
+.directory
+npm-debug.log*

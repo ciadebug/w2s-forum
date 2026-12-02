@@ -1,0 +1,71 @@
+name: w2s-forum
+
+services:
+  backend:
+    build:
+      context: ../Backend
+    env_file:
+      - ../Backend/.env
+    environment:
+      PORT: "4000"
+      CORS_ORIGIN: "https://w2s.localhost"
+    expose:
+      - "4000"
+    volumes:
+      - ../Backend/uploads:/app/uploads
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:4000/api/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ../frontend
+      args:
+        NEXT_PUBLIC_API_URL: ""
+    environment:
+      API_INTERNAL_URL: "http://backend:4000"
+    expose:
+      - "3000"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+  news-worker:
+    build:
+      context: ../Backend
+    command: ["node", "dist/news/worker.js"]
+    env_file:
+      - ../Backend/.env
+    environment:
+      NEWS_FEED_URL: "https://feeds.feedburner.com/TheHackersNews"
+      NEWS_FEED_FALLBACK_URL: "https://thehackernews.com/feeds/posts/default?alt=json"
+      NEWS_SOURCE_NAME: "TheHackerNews"
+      NEWS_TAG: "Security"
+      NEWS_FETCH_INTERVAL_MIN: "15"
+      NEWS_AUTO_PUBLISH: "true"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+  nginx:
+    image: nginx:1.30-alpine
+    ports:
+      - "127.0.0.1:80:80"
+      - "127.0.0.1:443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./certs:/etc/nginx/certs:ro
+    depends_on:
+      - backend
+      - frontend
+    restart: unless-stopped
