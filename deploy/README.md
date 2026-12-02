@@ -207,6 +207,24 @@ docker compose ps
 docker ps --format 'table {{.Names}}\t{{.Ports}}\t{{.Status}}'
 ```
 
+## Результаты проверки
+
+Проверено 2 декабря 2026 года на локальном Arch Linux:
+
+| Проверка | Результат |
+|---|---|
+| `docker compose ps` | 4 сервиса запущены, `backend` — `healthy` |
+| `http://w2s.localhost` | `301` → `https://w2s.localhost/` |
+| `https://w2s.localhost` | `200`, TLS-сертификат mkcert |
+| `GET /api/health` | `{"ok":true}` |
+| `GET /api/news?limit=1` | `200`, новости из The Hacker News |
+| `GET /uploads/<file>` | `200`, `image/jpeg` |
+| `news-worker` | импорт выполнен, повторный запуск не создаёт дублей |
+
+FeedBurner из сети провайдера был недоступен (`fetch failed`), воркер
+автоматически переключился на официальный Blogger JSON fallback и успешно
+импортировал новости.
+
 ## Скриншоты для отчёта
 
 Положить в `deploy/screenshots/`:
